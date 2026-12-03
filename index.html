@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goryeo University · Sona Builder</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <img src="assets/logo.png" alt="">
+      <div>
+        <h1>Goryeo University</h1>
+        <p>Sona Builder</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="layout">
+      <div class="stage">
+        <div class="sheet" id="sheet">
+          <img class="background" id="background" src="assets/background.png" alt="Background sheet">
+
+          <div class="figure" id="figure">
+            <canvas id="skin" width="627" height="1150"></canvas>
+            <div class="layers" id="layers"></div>
+          </div>
+
+          <input class="sheet-field" id="sheetName" type="text" maxlength="28" placeholder="Click to write" aria-label="Name" autocomplete="off">
+          <input class="sheet-field" id="sheetDob" type="text" maxlength="28" placeholder="Click to write" aria-label="Date of birth" autocomplete="off">
+          <textarea class="sheet-field" id="sheetBio" maxlength="900" placeholder="Click here to write" aria-label="Information"></textarea>
+        </div>
+
+        <p class="credits">
+          <b>Credits:</b> Ideas by <a href="https://www.twitch.tv/gyeonwoolim" target="_blank" rel="noopener">@gyeonwoolim</a>.
+          Artwork by <span>@zombinich</span> / <span>@manekinich</span>.
+          Code by <a href="https://www.twitch.tv/krillianvt" target="_blank" rel="noopener">@krillianvt</a>
+        </p>
+      </div>
+
+      <aside class="panel">
+        <section class="card">
+          <h2>Skin tone</h2>
+          <div class="card-body">
+            <div class="swatches" id="swatches">
+              <label class="custom-skin" title="Skin tone">
+                <input type="color" id="skinCustom" value="#f5c5a3">
+                custom
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Wardrobe</h2>
+          <div class="card-body" id="wardrobe"></div>
+          <label class="toggle"><input type="checkbox" id="tuckShirt"> Tuck shirt in</label>
+          <label class="toggle"><input type="checkbox" id="tuckShoes"> Tuck shoes in</label>
+        </section>
+
+        <details class="card" id="textCard">
+          <summary>Text & stats</summary>
+          <div class="reveal">
+            <div class="card-body">
+              <label class="field">Name <input type="text" id="panelName" maxlength="28" autocomplete="off"></label>
+              <label class="field">D.O.B. <input type="text" id="panelDob" maxlength="28" autocomplete="off"></label>
+              <label class="field">Information <textarea id="panelBio" maxlength="900"></textarea></label>
+              <div class="sliders" id="sliders"></div>
+            </div>
+          </div>
+        </details>
+
+        <section class="card">
+          <div class="card-body">
+            <div class="actions">
+              <button class="button primary" id="exportButton" type="button">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5v9M4.5 7 8 10.5 11.5 7M2 14h12"/></svg>
+                Export PNG
+              </button>
+              <button class="button" id="randomButton" type="button">Randomize outfit</button>
+              <button class="button" id="resetButton" type="button">Reset</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">Export preview</h2>
+      <img id="preview" alt="Exported character sheet">
+      <div class="modal-actions">
+        <button class="button primary" id="downloadButton" type="button">Download PNG</button>
+        <button class="button" id="closeButton" type="button">Close</button>
+        <span class="status" id="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
